@@ -1,0 +1,4 @@
+## 2024-05-01 - [Exception Leakage and Defense-in-Depth]
+**Vulnerability:** The API query endpoint explicitly caught exceptions and leaked internal error message trace via `str(e)` in 500 HTTP responses. Furthermore, while the query executor verified no destructive SQL operations via a string parser, it relied on a normal connection which could still execute writes if parser was bypassed.
+**Learning:** Returning unhandled exception strings (`str(e)`) exposes potentially sensitive details regarding connection strings, db errors, or runtime execution properties. Trusting input parsers completely without DB-level restriction compromises defense-in-depth.
+**Prevention:** Always use generic HTTP error messages for untracked 500s. Explicitly force DB connections resolving untrusted natural-language-generated SQL into `readonly=True` to create an immutable data access layer, regardless of parser logic.

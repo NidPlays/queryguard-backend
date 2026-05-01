@@ -175,4 +175,4 @@ async def process_query(request: QueryRequest):
             success=False,
             error_message=str(e)
         )
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="An internal error occurred during query processing.")
