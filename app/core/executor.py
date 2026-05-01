@@ -17,6 +17,8 @@ def serialize_row(row: dict) -> dict:
 
 def execute_query(sql: str) -> list[dict]:
     conn = psycopg2.connect(settings.database_url)
+    # Defense in depth: strictly enforce read-only at the connection level
+    conn.set_session(readonly=True)
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cursor:
             cursor.execute(sql)
